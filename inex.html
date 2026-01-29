@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>I'm Sorry ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(270deg, #ff9a9e, #fad0c4, #fad0c4);
+    background-size: 600% 600%;
+    animation: gradientBG 12s ease infinite;
+    color: white;
+    text-align: center;
+    overflow-x: hidden;
+}
+
+@keyframes gradientBG {
+    0%{background-position:0% 50%}
+    50%{background-position:100% 50%}
+    100%{background-position:0% 50%}
+}
+
+.container {
+    padding: 40px 20px;
+}
+
+h1 {
+    font-size: 3em;
+    animation: fadeIn 2s ease;
+}
+
+p {
+    font-size: 1.3em;
+    max-width: 700px;
+    margin: auto;
+    line-height: 1.6;
+    animation: fadeIn 3s ease;
+}
+
+@keyframes fadeIn {
+    from {opacity: 0; transform: translateY(20px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+
+.gallery {
+    margin-top: 40px;
+}
+
+.gallery img {
+    width: 220px;
+    height: 280px;
+    object-fit: cover;
+    margin: 10px;
+    border-radius: 20px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+    transition: 0.4s;
+}
+
+.gallery img:hover {
+    transform: scale(1.08);
+}
+
+button {
+    margin-top: 40px;
+    padding: 15px 35px;
+    border: none;
+    border-radius: 40px;
+    font-size: 18px;
+    background: white;
+    color: #ff4b6e;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.1);
+}
+
+.heart {
+    position: fixed;
+    color: rgba(255,255,255,0.7);
+    font-size: 24px;
+    animation: floatUp linear infinite;
+}
+
+@keyframes floatUp {
+    from {transform: translateY(100vh);}
+    to {transform: translateY(-10vh);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>I'm Really Sorry ❤️</h1>
+
+    <p>
+        I never wanted to hurt you.  
+        You mean so much to me and seeing you upset hurts me more than anything.  
+        I know I made mistakes, but my feelings for you are always real.  
+        Please give me one chance to make things right again.  
+        I promise to do better, understand better, and love you better.  
+    </p>
+
+    <div class="gallery">
+        <!-- Replace with your real photos -->
+        <img src="/1.JPG">
+        <img src="/3.JPG">
+        <img src="/4.JPG">
+    </div>
+
+    <button onclick="forgive()">Click If You Can Forgive Me 💖</button>
+
+    <h2 id="msg"></h2>
+</div>
+
+<!-- Music -->
+<audio autoplay loop>
+    <!-- Replace with your love song -->
+    <source src="/music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+// Forgive button
+function forgive() {
+    document.getElementById("msg").innerHTML =
+    "Thank you for being in my life ❤️ I’ll never take you for granted.";
+}
+
+// Floating Hearts
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (Math.random()*3+4) + "s";
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 7000);
+}
+
+setInterval(createHeart, 300);
+</script>
+
+</body>
+</html>
